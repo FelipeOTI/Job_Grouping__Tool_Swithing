@@ -1,0 +1,37 @@
+Version identifier: 12.10.0.0 | 2019-11-26 | 843d4de
+Found incumbent of value 593775.000000 after 0.03 sec. (21.92 ticks)
+Tried aggregator 1 time.
+MIP Presolve eliminated 1 rows and 593637 columns.
+Reduced MIP has 19 rows, 138 columns, and 477 nonzeros.
+Reduced MIP has 138 binaries, 0 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.26 sec. (204.03 ticks)
+Probing time = 0.00 sec. (0.02 ticks)
+Tried aggregator 1 time.
+Detecting symmetries...
+Reduced MIP has 19 rows, 138 columns, and 477 nonzeros.
+Reduced MIP has 138 binaries, 0 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.00 sec. (0.25 ticks)
+Probing time = 0.00 sec. (0.02 ticks)
+Clique table members: 1.
+MIP emphasis: balance optimality and feasibility.
+MIP search method: dynamic search.
+Parallel mode: deterministic, using up to 32 threads.
+Root relaxation solution time = 0.01 sec. (0.19 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+*     0+    0                          139.0000        1.0000            99.28%
+      0     0        7.4000     8      139.0000        7.4000       39   94.68%
+*     0+    0                            8.0000        7.4000             7.50%
+      0     0        cutoff              8.0000        7.4000       39    7.50%
+Elapsed time = 0.87 sec. (330.32 ticks, tree = 0.01 MB, solutions = 2)
+
+Root node processing (before b&c):
+  Real time             =    0.91 sec. (354.11 ticks)
+Parallel b&c, 32 threads:
+  Real time             =    0.00 sec. (0.00 ticks)
+  Sync time (average)   =    0.00 sec.
+  Wait time (average)   =    0.00 sec.
+                          ------------
+Total (root+branch&cut) =    0.91 sec. (354.11 ticks)

@@ -1,0 +1,149 @@
+#pragma once
+
+#include "InstanceTosp.hpp"
+#include <vector>
+#include <map>
+#include <set>
+#include <sstream>
+#include <chrono>
+
+/* SCIP core includes */
+#include <scip/scip.h>
+#include <scip/scipdefplugins.h>
+
+/**
+ * A set of tools (a tool configuration / column).
+ */
+using ToolSet = std::set<int>;
+
+inline std::string toolSetToString(const ToolSet& T)
+{
+    std::ostringstream oss;
+    bool first = true;
+    for (int t : T)
+    {
+        if (!first) oss << "_";
+        oss << t;
+        first = false;
+    }
+    return oss.str();
+}
+
+/**
+ * Auxiliary class to solve a compact Minimum Set Cover
+ * formulation of the Tool Switching / Job Grouping problem
+ * using SCIP.
+ *
+ * This class is intended as:
+ *  - a baseline exact solver for small instances
+ *  - a validation tool for Column Generation results
+ */
+class RunOptimizationScip {
+public:
+    /**
+     * Constructor.
+     * Initializes the SCIP environment and creates an empty problem.
+     *
+     * @param inst Reference to a problem instance (read-only).
+     */
+    explicit RunOptimizationScip(const InstanceTosp& inst);
+
+    /**
+     * Destructor.
+     * Properly frees the SCIP environment.
+     */
+    ~RunOptimizationScip();
+
+    /**
+    * Generates all feasible tool configurations of size equal
+    * to the magazine capacity.
+    *
+    * WARNING:
+    * Full enumeration — only suitable for small instances.
+    */
+    void generateAllConfigs();
+
+    /**
+    * Auxiliary fuction to the greedy procedure
+    * to the job grouping.
+    */
+    template <typename ScoreFunc>
+    std::vector<ToolSet> buildGroupsGreedy(
+        ScoreFunc score,
+        std::vector<ToolSet>& allConfigs,
+        std::map<int, std::vector<int>>& jobCoveringConfigs
+    );
+
+    /**
+    * Generates  tool configurations with 7 greedy procedures
+    * to the job grouping.
+    */
+    void generateHeuristicConfigs();
+
+    /**
+     * Builds and solves a compact Minimum Set Cover model
+     * using SCIP, based on the previously generated combinations.
+     */
+    void solveSetCover();
+
+    /**
+     * Returns the list of tool combinations selected
+     * in the optimal solution.
+     */
+    const std::vector<ToolSet>& getChosenCombinations() const{
+        return chosenCombinations;
+    };
+
+private:
+    /** Reference to the problem instance */
+    const InstanceTosp& instance;
+
+    /** Indices of all tools */
+    std::vector<int> allToolsIndices;
+
+    /** Indices of all jobs */
+    std::vector<int> allJobsIndices;
+
+    /** Tool combinations selected in the optimal solution */
+    std::vector<ToolSet> chosenCombinations;
+
+    /** Vector with all toolsets in indexable form */
+    std::vector<ToolSet> allConfigs;
+
+    /** job -> list of index of ToolSets that covers the job */
+    std::map<int, std::vector<int>> jobCoveringConfigs;
+
+    /** SCIP environment pointer */
+    SCIP* scip = nullptr;
+
+    /* ===== Helper methods ===== */
+
+    /**
+     * Extracts all tool indices from the instance.
+     */
+    void extractAllTools();
+
+    /**
+     * Extracts all job indices from the instance.
+     */
+    void extractAllJobs();
+
+    /**
+     * Recursively generates all combinations of k tools.
+     *
+     * @param offset Current starting index in the tool list
+     * @param k      Number of tools still to select
+     * @param current Current partial combination
+     * @param result Map where combinations are stored
+     */
+    void generateCombinations(
+        int offset,
+        int k,
+        ToolSet& current,
+        std::vector<ToolSet>& result);
+
+};
+
+/* heuristic procedures */
+#include "greedy_rules.hpp"
+#include "buildGroupsGreedy.hpp"
