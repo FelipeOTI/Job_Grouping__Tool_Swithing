@@ -201,6 +201,30 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tool_switching.dir/build.make CMakeFiles/tool_switching.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/pricer_Tops.o: src/pricer_Tops.cpp.o
+.PHONY : src/pricer_Tops.o
+
+# target to build an object file
+src/pricer_Tops.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tool_switching.dir/build.make CMakeFiles/tool_switching.dir/src/pricer_Tops.cpp.o
+.PHONY : src/pricer_Tops.cpp.o
+
+src/pricer_Tops.i: src/pricer_Tops.cpp.i
+.PHONY : src/pricer_Tops.i
+
+# target to preprocess a source file
+src/pricer_Tops.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tool_switching.dir/build.make CMakeFiles/tool_switching.dir/src/pricer_Tops.cpp.i
+.PHONY : src/pricer_Tops.cpp.i
+
+src/pricer_Tops.s: src/pricer_Tops.cpp.s
+.PHONY : src/pricer_Tops.s
+
+# target to generate assembly for a file
+src/pricer_Tops.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tool_switching.dir/build.make CMakeFiles/tool_switching.dir/src/pricer_Tops.cpp.s
+.PHONY : src/pricer_Tops.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -219,6 +243,9 @@ help:
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/pricer_Tops.o"
+	@echo "... src/pricer_Tops.i"
+	@echo "... src/pricer_Tops.s"
 .PHONY : help
 
 

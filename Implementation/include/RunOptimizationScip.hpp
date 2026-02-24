@@ -1,6 +1,8 @@
 #pragma once
 
 #include "InstanceTosp.hpp"
+#include "configVars_struct.hpp"
+
 #include <vector>
 #include <map>
 #include <set>
@@ -10,6 +12,7 @@
 /* SCIP core includes */
 #include <scip/scip.h>
 #include <scip/scipdefplugins.h>
+
 
 /**
  * A set of tools (a tool configuration / column).
@@ -38,7 +41,7 @@ inline std::string toolSetToString(const ToolSet& T)
  *  - a baseline exact solver for small instances
  *  - a validation tool for Column Generation results
  */
-class RunOptimizationScip {
+class RunOptimizationScip{
 public:
     /**
      * Constructor.
@@ -54,6 +57,9 @@ public:
      */
     ~RunOptimizationScip();
 
+    // Sweeping Procedure Lower Bound
+    void getLowerBoundSweepingProcedure();
+
     /**
     * Generates all feasible tool configurations of size equal
     * to the magazine capacity.
@@ -67,8 +73,20 @@ public:
     * Auxiliary fuction to the greedy procedure
     * to the job grouping.
     */
-    template <typename ScoreFunc>
+    template <typename StartFunc, typename ScoreFunc>
     std::vector<ToolSet> buildGroupsGreedy(
+        StartFunc startScore,
+        ScoreFunc score,
+        std::vector<ToolSet>& allConfigs,
+        std::map<int, std::vector<int>>& jobCoveringConfigs
+    );
+
+    /**
+    * Auxiliary fuction to Dietrich procedure
+    */
+    template <typename ScoreFunc>
+    std::vector<ToolSet> buildSingleGroupGreedy(
+        int startJob,
         ScoreFunc score,
         std::vector<ToolSet>& allConfigs,
         std::map<int, std::vector<int>>& jobCoveringConfigs
@@ -81,20 +99,38 @@ public:
     void generateHeuristicConfigs();
 
     /**
+    * Generates  tool configurations with Dietrich procedure
+    */
+    void generateDietrichConfigs();
+
+    /**
      * Builds and solves a compact Minimum Set Cover model
      * using SCIP, based on the previously generated combinations.
      */
     void solveSetCover();
 
     /**
+     * Solves Min Set Cover resticted version with 
+     * using SCIP, based on the previously generated combinations.
+     */
+    void solveSetCoverHeuristic();
+
+    /**
      * Returns the list of tool combinations selected
      * in the optimal solution.
      */
     const std::vector<ToolSet>& getChosenCombinations() const{
-        return chosenCombinations;
-    };
+        return chosenCombinations;};
 
-private:
+    // Best UB founded
+    int bestSol_val;
+
+    // Best Solution founded
+    std::vector<ToolSet> bestSol_var;
+
+    // Best LB founded
+    int best_LB;
+
     /** Reference to the problem instance */
     const InstanceTosp& instance;
 
@@ -115,6 +151,12 @@ private:
 
     /** SCIP environment pointer */
     SCIP* scip = nullptr;
+
+    /** SCIP pointer to constrains */
+    std::vector<SCIP_CONS*> jobCoverConss;   
+
+    /** SCIP pointer to variables configs */
+    std::vector<configVars_struct> configVars;     
 
     /* ===== Helper methods ===== */
 
@@ -147,3 +189,4 @@ private:
 /* heuristic procedures */
 #include "greedy_rules.hpp"
 #include "buildGroupsGreedy.hpp"
+#include "buildSingleGroupGreedy.hpp"

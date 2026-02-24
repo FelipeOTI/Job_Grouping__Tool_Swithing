@@ -58,7 +58,9 @@ bool InstanceTosp::loadFromPath(const std::string& pathStr)
 }
 
 bool InstanceTosp::loadFromFile(const std::string& filename)
-{
+{   
+    instance_path = filename;
+    
     std::ifstream in(filename);
     if (!in) {
         std::cerr << "Error opening " << filename << std::endl;
@@ -133,7 +135,7 @@ const std::vector<int>& InstanceTosp::getToolsOfJob(int jobId) const
     return jobsTools[jobId];
 }
 
-void InstanceTosp::print() const
+void InstanceTosp::print_summary() const
 {
     std::cout << "----------------------------------\n";
     std::cout << "Instance summary\n";
@@ -141,6 +143,11 @@ void InstanceTosp::print() const
     std::cout << "Tools    : " << n_tools << "\n";
     std::cout << "Capacity : " << capacity << "\n";
     std::cout << "----------------------------------\n";
+}
+
+void InstanceTosp::print() const
+{
+    print_summary();
 
     for (int job = 0; job < (int)n_jobs; ++job)
     {
@@ -152,3 +159,5 @@ void InstanceTosp::print() const
 
     std::cout << "----------------------------------\n";
 }
+
+

@@ -35,7 +35,8 @@ int main(int argc, char** argv)
                   << std::endl;
     }
 
-    instance.print();
+    // instance.print();
+    instance.print_summary();
 
 
     // -----------------------------
@@ -45,26 +46,36 @@ int main(int argc, char** argv)
     std::cout << "Reading Instance" << std::endl;
     RunOptimizationScip optimizer(instance);
 
+    std::cout << "Lower Bound Sweeping Procedure" << std::endl;
+    optimizer.getLowerBoundSweepingProcedure();
+
     // Generate all feasible tool configurations
-    /* std::cout << "Generating all Configs" << std::endl;
-    optimizer.generateAllConfigs(); */
+/*     std::cout << "Generating all Configs" << std::endl;
+    optimizer.generateAllConfigs();  */
 
     std::cout << "Generating Heuristics Configs" << std::endl;
     optimizer.generateHeuristicConfigs();
+
+    std::cout << "Generating Dietrich Configs" << std::endl;
+    optimizer.generateDietrichConfigs();
+
+    // Solve the compact Minimum Set Cover model with heuristic
+    std::cout << "Solving Heuristic Set Cover" << std::endl;
+    optimizer.solveSetCoverHeuristic();
 
     // Solve the compact Minimum Set Cover model
     std::cout << "Solving Set Cover" << std::endl;
     optimizer.solveSetCover();
     
     // Optional: inspect chosen configurations
-    const auto& chosen = optimizer.getChosenCombinations();
+    /* const auto& chosen = optimizer.getChosenCombinations();
     std::cout << "Chosen configurations:\n";
     for (size_t i = 0; i < chosen.size(); ++i) {
         std::cout << "  Config " << i << ": ";
         for (int t : chosen[i])
             std::cout << t << " ";
         std::cout << "\n";
-    } 
+    }  */
 
     return 0;
 }

@@ -12,6 +12,7 @@ public:
 
     void setCapacity(unsigned int c);
     void print() const;
+    void print_summary() const;
 
     // jobId in [0, n_jobs)
     const std::vector<int>& getToolsOfJob(int jobId) const;
@@ -19,6 +20,9 @@ public:
     unsigned int capacity = 0;
     unsigned int n_jobs = 0;
     unsigned int n_tools = 0;
+
+    // Instance path
+    std::string instance_path;
 
     // job 0..n_jobs-1 -> list of tools 0..n_tools-1
     std::vector<std::vector<int>> jobsTools;

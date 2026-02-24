@@ -6,15 +6,15 @@
 #include <map>
 
 
-template <typename ScoreFunc>
+template <typename StartFunc, typename ScoreFunc>
 std::vector<ToolSet> RunOptimizationScip::buildGroupsGreedy(
+    StartFunc startScore,
     ScoreFunc score,
     std::vector<ToolSet>& allConfigs,
     std::map<int, std::vector<int>>& jobCoveringConfigs)
 {
     std::vector<ToolSet> newConfigs;
 
-    /* fast duplicate detection */
     std::set<ToolSet> knownConfigs(
         allConfigs.begin(), allConfigs.end()
     );
@@ -25,25 +25,35 @@ std::vector<ToolSet> RunOptimizationScip::buildGroupsGreedy(
 
     while (!unusedJobs.empty())
     {
-        /* 1) start or restart group with job with largest ti */
-        int startJob = *std::max_element(
-            unusedJobs.begin(), unusedJobs.end(),
-            [&](int a, int b) {
-                return instance.jobsTools.at(a).size()
-                     < instance.jobsTools.at(b).size();
-            });
+        /* ---------- 1) choose first job (generic) ---------- */
 
-        std::vector<int> S = { startJob };
+        std::vector<int> S;      // empty
+        ToolSet toolsS;          // empty
 
-        /* Tool set of the first job */
-        ToolSet toolsS(
-            instance.jobsTools.at(startJob).begin(),
-            instance.jobsTools.at(startJob).end()
-        );
+        int startJob = -1;
+        double bestScore = -1e100;
+
+        for (int j : unusedJobs)
+        {
+            double s = startScore(S, toolsS, j, unusedJobs);
+            if (s > bestScore)
+            {
+                bestScore = s;
+                startJob = j;
+            }
+        }
+
+        if (startJob == -1)
+            break;
+
+        S.push_back(startJob);
+        for (int t : instance.jobsTools[startJob])
+            toolsS.insert(t);
 
         unusedJobs.erase(startJob);
 
-        /* 2) add in the group iteration */
+        /* ---------- 2) greedy extension ---------- */
+
         while (true)
         {
             int bestJob = -1;
@@ -61,23 +71,21 @@ std::vector<ToolSet> RunOptimizationScip::buildGroupsGreedy(
                     bestJob = j;
                 }
             }
-            
-            // No jobs cand be added to the group
+
             if (bestJob == -1)
                 break;
 
-            // Add job to group and add tools required
             S.push_back(bestJob);
-            for (int t : instance.jobsTools.at(bestJob))
+            for (int t : instance.jobsTools[bestJob])
                 toolsS.insert(t);
 
             unusedJobs.erase(bestJob);
         }
 
+        /* ---------- 3) register configuration ---------- */
 
         newConfigs.push_back(toolsS);
 
-        /* 3) register configuration if new */
         if (knownConfigs.insert(toolsS).second)
         {
             int idx = allConfigs.size();

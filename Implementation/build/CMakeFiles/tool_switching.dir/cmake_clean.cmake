@@ -5,6 +5,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/tool_switching.dir/src/RunOptimizationScip.cpp.o.d"
   "CMakeFiles/tool_switching.dir/src/main.cpp.o"
   "CMakeFiles/tool_switching.dir/src/main.cpp.o.d"
+  "CMakeFiles/tool_switching.dir/src/pricer_Tops.cpp.o"
+  "CMakeFiles/tool_switching.dir/src/pricer_Tops.cpp.o.d"
   "tool_switching"
   "tool_switching.pdb"
 )

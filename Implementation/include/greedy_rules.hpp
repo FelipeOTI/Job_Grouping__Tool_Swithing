@@ -192,3 +192,65 @@ auto makeScoreModifiedRajagopalan(const Instance& instance)
         return static_cast<double>(score);
     };
 }
+
+
+/* ============================================================
+ * Rule to select the first job of a group
+ *    max t_i Number of tools required to process job i 
+ * ============================================================ */
+template <typename Instance>
+auto makeStartMaxTi(const Instance& instance)
+{
+    return [&](const std::vector<int>& S,
+               const ToolSet& toolsS,
+               int j,
+               const std::set<int>&)
+    {
+    return static_cast<double>(instance.jobsTools[j].size());
+    };
+};
+
+
+
+
+inline auto makeScoreDietrich(
+    const InstanceTosp& instance
+)
+{
+    return [&](const std::vector<int>&,
+               const ToolSet& toolsS,
+               int j,
+               const std::set<int>& unusedJobs)
+    {
+        /* ---- t_i ---- */
+        int ti = instance.jobsTools[j].size();
+
+        /* ---- b_i^S ---- */
+        int bSi = 0;
+        for (int t : instance.jobsTools[j])
+            if (toolsS.count(t))
+                ++bSi;
+
+        int denom = ti - bSi;
+
+        /* ---- p_i^S ---- */
+        ToolSet nextTools = toolsS;
+        for (int t : instance.jobsTools[j])
+            nextTools.insert(t);
+
+        int pSi = 0;
+        for (int k : unusedJobs)
+        {
+            if (k == j) continue;
+            if (instance.canAddJob(nextTools, k))
+                ++pSi;
+        }
+
+        /* ---- score ---- */
+        if (denom <= 0)
+            return std::numeric_limits<double>::infinity();
+
+        return static_cast<double>(pSi)
+             / static_cast<double>(denom);
+    };
+}
