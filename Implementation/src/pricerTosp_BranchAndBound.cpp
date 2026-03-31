@@ -24,7 +24,7 @@ Pricer_BranchAndBound::Pricer_BranchAndBound(
     SCIP_CALL_ABORT( SCIPsetIntParam(_pricingScip, "display/verblevel", 5) );
     SCIPsetMessagehdlrQuiet(_pricingScip, TRUE);
 
-    SCIP_CALL_ABORT( SCIPsetIntParam(_pricingScip, "limits/solutions", ObjPricerTosp::MAX_COLS) ); // Set pool of solution max size
+    //SCIP_CALL_ABORT( SCIPsetIntParam(_pricingScip, "limits/solutions", ObjPricerTosp::MAX_COLS) ); // Set pool of solution max size
 
     // TODO: Implement objective limit in the model and test this
     // ---------------------------------------------
@@ -80,6 +80,7 @@ std::string Pricer_BranchAndBound::getPricingType() const{
 
 void Pricer_BranchAndBound::buildPricingModel()
 {
+    
     // Create job variables y_i
     for(unsigned int i = 0; i < _n_jobs; ++i)
     {
@@ -193,9 +194,21 @@ void Pricer_BranchAndBound::updateObjective(
 }
 
 
-SCIP_RETCODE Pricer_BranchAndBound::pricing(SCIP* scip)
+SCIP_RETCODE Pricer_BranchAndBound::pricing(SCIP* scip, bool farkas)
 {
     assert(scip != nullptr);
+
+    if(farkas)
+    {
+        SCIPinfoMessage(
+            scip,
+            nullptr,
+            "\n[PRICING] Farkas pricing detected but not implemented yet.\n"
+            "Stopping execution for debugging.\n\n"
+        );
+
+        SCIPABORT(); // clean SCIP way to stop
+    }
 
     // Help write a file for later pricing analysis
     static std::vector<std::vector<SCIP_Real>> collectedDuals;
@@ -271,8 +284,6 @@ SCIP_RETCODE Pricer_BranchAndBound::pricing(SCIP* scip)
         SCIP_Real Z = -obj;
 
         SCIP_Real redcost = 1.0 - obj;
-
-        SCIP_Real feastol = SCIPfeastol(scip);
         
         if( !SCIPisNegative(scip, redcost) )
             continue;
@@ -313,7 +324,7 @@ SCIP_RETCODE Pricer_BranchAndBound::pricing(SCIP* scip)
         // ===============================
         // WRITE DUAL PRICING FILE
         // ===============================
-        writeDualPricingFile(collectedDuals);
+        //writeDualPricingFile(collectedDuals);
     }
 
     return SCIP_OKAY;
@@ -347,7 +358,10 @@ PricingResult Pricer_BranchAndBound::runBranchAndBoundAnalysis(
         SCIP_SOL* sol = sols[s];
         SCIP_Real obj = SCIPgetSolOrigObj(_pricingScip, sol);
 
-        if(obj <= 1.0)
+        SCIP_Real Z = -obj;
+        SCIP_Real redcost = 1.0 - obj;
+        
+        if( !SCIPisNegative(_pricingScip, redcost) )
             continue;
 
         ToolSet cfg;

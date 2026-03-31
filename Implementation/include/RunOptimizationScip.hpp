@@ -32,6 +32,14 @@ inline std::string toolSetToString(const ToolSet& T)
     return oss.str();
 }
 
+// Help write in the log heuristic results
+struct HeuristicResult
+{
+    std::string name;
+    int upperBound;
+    double time;
+};
+
 /**
  * Auxiliary class to solve a compact Minimum Set Cover
  * formulation of the Tool Switching / Job Grouping problem
@@ -49,7 +57,7 @@ public:
      *
      * @param inst Reference to a problem instance (read-only).
      */
-    explicit RunOptimizationScip(const InstanceTosp& inst);
+    explicit RunOptimizationScip(const InstanceTosp& inst, bool lpRelaxation = false, const std::string& outputPath = "");
 
     /**
      * Destructor.
@@ -92,6 +100,22 @@ public:
         std::map<int, std::vector<int>>& jobCoveringConfigs
     );
 
+    // If we are solving LP or MIP
+    bool solveLPRelaxation;
+
+    // Path helper to write on result file
+    std::string outputFilePath;
+
+    // Function to write results on the outputFilePath file
+    void writeResults(
+        const std::string& modelName,
+        const std::string& type,
+        double bestUP,
+        double lowerBound,
+        int nodes,
+        double solveTime
+    );
+
     /**
     * Generates  tool configurations with 7 greedy procedures
     * to the job grouping.
@@ -103,11 +127,17 @@ public:
     */
     void generateDietrichConfigs();
 
+    // Write in log file best heristic UP
+    void writeBestHeuristic();
+
     /**
      * Builds and solves a compact Minimum Set Cover model
      * using SCIP, based on the previously generated combinations.
      */
-    void solveSetCover();
+    virtual void solveExact(int timeLimitSeconds);
+
+    // Compute promissing Ryan-Foster pairs to branch from an solved LP 
+    void computePromisingPairsFromLP();
 
     /**
      * Solves Min Set Cover resticted version with 
@@ -121,6 +151,9 @@ public:
      */
     const std::vector<ToolSet>& getChosenCombinations() const{
         return chosenCombinations;};
+
+    // List with all heuristics results
+    std::vector<HeuristicResult> heuristicResults;
 
     // Best UB founded
     int bestSol_val;

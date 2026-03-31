@@ -1,0 +1,79 @@
+========================================
+Instance: /home/local.isima.fr/fsotiai/shared/Project_Tool_Switching/Implementation/Instances/data/Catanzaro/Tabela1C/D4-1.txt
+========================================
+DualID | BinaryBest | BinarySol | BinaryTime(ms) | BBBest | BBSol | BBTime(ms)
+1 | 1.53488 | 529 | 25.3424 | 1.53488 | 14 | 1085.45
+2 | 1.35 | 215 | 38.5087 | 1.35 | 5 | 825.796
+3 | 0 | 0 | 54.98 | 0 | 0 | 1859.71
+
+========================================
+Instance: /home/local.isima.fr/fsotiai/shared/Project_Tool_Switching/Implementation/Instances/data/Catanzaro/Tabela1C/D4-2.txt
+========================================
+DualID | BinaryBest | BinarySol | BinaryTime(ms) | BBBest | BBSol | BBTime(ms)
+1 | 1.50781 | 1616 | 114.816 | 1.50781 | 42 | 1640.45
+2 | 1.25965 | 684 | 127.697 | 1.25965 | 27 | 1928.02
+3 | 0 | 0 | 134.996 | 0 | 0 | 2674.35
+
+========================================
+Instance: /home/local.isima.fr/fsotiai/shared/Project_Tool_Switching/Implementation/Instances/data/Catanzaro/Tabela1C/D4-3.txt
+========================================
+DualID | BinaryBest | BinarySol | BinaryTime(ms) | BBBest | BBSol | BBTime(ms)
+1 | 1.53165 | 805 | 54.2416 | 1.53165 | 11 | 1088.67
+2 | 1.1996 | 174 | 83.6165 | 1.1996 | 12 | 1312.41
+3 | 0 | 0 | 86.1782 | 0 | 0 | 1625.78
+
+========================================
+Instance: /home/local.isima.fr/fsotiai/shared/Project_Tool_Switching/Implementation/Instances/data/Catanzaro/Tabela1C/D4-4.txt
+========================================
+DualID | BinaryBest | BinarySol | BinaryTime(ms) | BBBest | BBSol | BBTime(ms)
+1 | 1.5 | 563 | 20.6298 | 1.5 | 17 | 946.086
+2 | 1.14286 | 62 | 24.3423 | 1.14286 | 5 | 1651.96
+3 | 0 | 0 | 39.5216 | 0 | 0 | 2186.55
+
+========================================
+Instance: /home/local.isima.fr/fsotiai/shared/Project_Tool_Switching/Implementation/Instances/data/Catanzaro/Tabela1C/D4-5.txt
+========================================
+DualID | BinaryBest | BinarySol | BinaryTime(ms) | BBBest | BBSol | BBTime(ms)
+1 | 1.51923 | 1127 | 86.7522 | 1.51923 | 33 | 1311.34
+2 | 1.01533 | 3 | 80.4661 | 1.01533 | 2 | 2202.13
+3 | 0 | 0 | 80.662 | 0 | 0 | 2215.62
+
+========================================
+Instance: /home/local.isima.fr/fsotiai/shared/Project_Tool_Switching/Implementation/Instances/data/Catanzaro/Tabela1C/D4-6.txt
+========================================
+DualID | BinaryBest | BinarySol | BinaryTime(ms) | BBBest | BBSol | BBTime(ms)
+1 | 1.35484 | 195 | 17.6527 | 1.35484 | 16 | 1091.08
+2 | 1.14103 | 29 | 27.3508 | 1.14103 | 14 | 1472.45
+3 | 2.52105 | 2434 | 15.0809 | 2.52105 | 23 | 868.254
+
+========================================
+Instance: /home/local.isima.fr/fsotiai/shared/Project_Tool_Switching/Implementation/Instances/data/Catanzaro/Tabela1C/D4-7.txt
+========================================
+DualID | BinaryBest | BinarySol | BinaryTime(ms) | BBBest | BBSol | BBTime(ms)
+1 | 1.35156 | 518 | 56.0584 | 1.35156 | 55 | 1452.06
+2 | 1.4 | 307 | 47.9907 | 1.4 | 6 | 684.29
+3 | 0 | 0 | 67.2833 | 0 | 0 | 1508.78
+
+========================================
+Instance: /home/local.isima.fr/fsotiai/shared/Project_Tool_Switching/Implementation/Instances/data/Catanzaro/Tabela1C/D4-8.txt
+========================================
+DualID | BinaryBest | BinarySol | BinaryTime(ms) | BBBest | BBSol | BBTime(ms)
+1 | 1.4 | 808 | 103.524 | 1.4 | 11 | 850.184
+2 | 1.40141 | 1252 | 81.7279 | 1.40141 | 29 | 1093.09
+3 | 2.24737 | 8800 | 36.9073 | 2.24737 | 8 | 903.369
+
+========================================
+Instance: /home/local.isima.fr/fsotiai/shared/Project_Tool_Switching/Implementation/Instances/data/Catanzaro/Tabela1C/D4-9.txt
+========================================
+DualID | BinaryBest | BinarySol | BinaryTime(ms) | BBBest | BBSol | BBTime(ms)
+1 | 1.42683 | 616 | 53.1952 | 1.42683 | 14 | 1235.44
+2 | 1.13115 | 30 | 48.5045 | 1.13115 | 4 | 1593.03
+3 | 0 | 0 | 48.5178 | 0 | 0 | 1947.03
+
+========================================
+Instance: /home/local.isima.fr/fsotiai/shared/Project_Tool_Switching/Implementation/Instances/data/Catanzaro/Tabela1C/D4-10.txt
+========================================
+DualID | BinaryBest | BinarySol | BinaryTime(ms) | BBBest | BBSol | BBTime(ms)
+1 | 1.52941 | 412 | 19.8698 | 1.52941 | 14 | 1064.57
+2 | 1.28571 | 77 | 21.2194 | 1.28571 | 3 | 854.438
+3 | 0 | 0 | 38.9123 | 0 | 0 | 1730.78

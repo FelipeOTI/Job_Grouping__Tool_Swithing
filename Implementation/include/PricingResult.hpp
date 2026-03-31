@@ -16,3 +16,4 @@ struct PricingResult {
     double runtimeMs = 0.0;
     std::vector<PricingSolution> solutions;
 };
+

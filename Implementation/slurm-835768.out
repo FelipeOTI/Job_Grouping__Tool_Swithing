@@ -1,0 +1,51 @@
+Job started at lun. 09 mars 2026 18:36:37 CET
+Running in bob.local.isima.fr
+========================================
+Building tool_switching DEBUG
+========================================
+-- The CXX compiler identification is GNU 9.4.0
+-- Check for working CXX compiler: /usr/bin/c++
+-- Check for working CXX compiler: /usr/bin/c++ -- works
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- SCIP include dirs: /usr/lib/cmake/scip/../../../include
+-- SCIP libraries: libscip
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/local.isima.fr/fsotiai/Project_Tool_Switching/Implementation/build_debug
+Scanning dependencies of target run_pricing_analysis
+Scanning dependencies of target all_instances_path
+Scanning dependencies of target tool_switching
+[  3%] Building CXX object CMakeFiles/run_pricing_analysis.dir/src/pricing_analysis/run_pricing_analysis.cpp.o
+[ 12%] Building CXX object CMakeFiles/tool_switching.dir/src/main.cpp.o
+[ 12%] Building CXX object CMakeFiles/run_pricing_analysis.dir/src/RunOptimizationScip.cpp.o
+[ 18%] Building CXX object CMakeFiles/all_instances_path.dir/src/main_multiple_instances.cpp.o
+[ 30%] Building CXX object CMakeFiles/all_instances_path.dir/src/InstanceTosp.cpp.o
+[ 36%] Building CXX object CMakeFiles/run_pricing_analysis.dir/src/InstanceTosp.cpp.o
+[ 42%] Building CXX object CMakeFiles/all_instances_path.dir/src/pricerTosp_BranchAndBound.cpp.o
+[ 42%] Building CXX object CMakeFiles/run_pricing_analysis.dir/src/pricerTosp_BranchAndBound.cpp.o
+[ 45%] Building CXX object CMakeFiles/tool_switching.dir/src/InstanceTosp.cpp.o
+[ 51%] Building CXX object CMakeFiles/run_pricing_analysis.dir/src/pricer_Tops.cpp.o
+[ 51%] Building CXX object CMakeFiles/all_instances_path.dir/src/RunOptimizationScip.cpp.o
+[ 51%] Building CXX object CMakeFiles/tool_switching.dir/src/RunOptimizationScip.cpp.o
+[ 51%] Building CXX object CMakeFiles/all_instances_path.dir/src/pricer_Tops.cpp.o
+[ 51%] Building CXX object CMakeFiles/tool_switching.dir/src/pricer_Tops.cpp.o
+[ 51%] Building CXX object CMakeFiles/all_instances_path.dir/src/RunOptimizationJans.cpp.o
+[ 51%] Building CXX object CMakeFiles/tool_switching.dir/src/pricerTosp_BranchAndBound.cpp.o
+[ 51%] Building CXX object CMakeFiles/run_pricing_analysis.dir/src/vardata_tosp.cpp.o
+[ 75%] Building CXX object CMakeFiles/tool_switching.dir/src/RunOptimizationJans.cpp.o
+[ 78%] Building CXX object CMakeFiles/run_pricing_analysis.dir/src/ConsHandlerRF_Job.cpp.o
+[ 81%] Building CXX object CMakeFiles/all_instances_path.dir/src/vardata_tosp.cpp.o
+[ 87%] Building CXX object CMakeFiles/tool_switching.dir/src/ConsHandlerRF_Job.cpp.o
+[ 87%] Building CXX object CMakeFiles/tool_switching.dir/src/vardata_tosp.cpp.o
+[ 87%] Building CXX object CMakeFiles/all_instances_path.dir/src/ConsHandlerRF_Job.cpp.o
+[ 90%] Building CXX object CMakeFiles/tool_switching.dir/src/BranchruleRF_Jobs.cpp.o
+[ 87%] Building CXX object CMakeFiles/run_pricing_analysis.dir/src/BranchruleRF_Jobs.cpp.o
+[ 87%] Building CXX object CMakeFiles/all_instances_path.dir/src/BranchruleRF_Jobs.cpp.o
+[ 90%] Building CXX object CMakeFiles/all_instances_path.dir/src/RunOptimizationJansCplex.cpp.o
+[ 90%] Building CXX object CMakeFiles/run_pricing_analysis.dir/src/RunOptimizationJans.cpp.o
+[ 90%] Building CXX object CMakeFiles/tool_switching.dir/src/RunOptimizationJansCplex.cpp.o
+[ 90%] Building CXX object CMakeFiles/run_pricing_analysis.dir/src/RunOptimizationJansCplex.cpp.o
+slurmstepd-bob: error: *** JOB 835768 ON bob CANCELLED AT 2026-03-09T18:37:13 ***

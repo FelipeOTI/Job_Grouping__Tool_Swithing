@@ -151,9 +151,17 @@ void InstanceTosp::print() const
 
     for (int job = 0; job < (int)n_jobs; ++job)
     {
+        int nb_tools = jobsTools[job].size();
+
         std::cout << "Job " << job << " -> Tools: ";
         for (int tool : jobsTools[job])
             std::cout << tool << " ";
+
+        if (nb_tools > (int)capacity) {
+            std::cout << "  <-- WARNING: exceeds capacity (" 
+                      << nb_tools << " > " << capacity << ")";
+        }
+
         std::cout << "\n";
     }
 

@@ -1,0 +1,5 @@
+Job started at lun. 09 mars 2026 18:15:17 CET
+Running in bob.local.isima.fr
+/var/spool/slurmd/job835765/slurm_script: ligne 12 : cd: /home/local.isima.fr/fsotiai/shared/Project_Tool_Switching/Implementation: Aucun fichier ou dossier de ce type
+./build_release/tool_switching: error while loading shared libraries: libscip.so.10.0: cannot open shared object file: No such file or directory
+Job finished at lun. 09 mars 2026 18:15:17 CET

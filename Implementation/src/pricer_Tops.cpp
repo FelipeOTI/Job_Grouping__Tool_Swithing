@@ -1,14 +1,38 @@
 #include "pricer_Tosp.hpp"
 #include "RunOptimizationScip.hpp"
+#include "vardata_tosp.hpp"
+
 #include <iomanip>
 // #define SCIP_DEBUG
 // #define BINARY_TREE_DEBUG
+// #define PRICER_ADD_DEBUG
+// #define PROPAGATION_DEBUG
+// #define PRICING_LOG
+
+
+#include <unordered_map>
+
+// Helper to merging jobs with SAME branching constrains 
+static int findSet(std::vector<int>& parent, int x)
+{
+    if(parent[x] != x)
+        parent[x] = findSet(parent, parent[x]);
+    return parent[x];
+}
+static void unite(std::vector<int>& parent, int a, int b)
+{
+    a = findSet(parent,a);
+    b = findSet(parent,b);
+    if(a != b)
+        parent[b] = a;
+}
 
 ObjPricerTosp::ObjPricerTosp(
     SCIP* scip,
     const char* name,
     const InstanceTosp* instance,
-    RunOptimizationScip* master
+    RunOptimizationScip* master,
+    std::size_t maxCols
 ): ObjPricer(
       scip,
       name,
@@ -25,8 +49,8 @@ ObjPricerTosp::ObjPricerTosp(
   _master(master),
   _configVars(master->configVars),
   _jobCoverConss(master->jobCoverConss),
-  _jobCoveringConfigs(master->jobCoveringConfigs) {}
-
+  _jobCoveringConfigs(master->jobCoveringConfigs),
+  _maxCols(maxCols) {}
 
 ObjPricerTosp::~ObjPricerTosp() {}
 
@@ -129,6 +153,161 @@ SCIP_DECL_PRICERINIT(ObjPricerTosp::scip_init){
     return SCIP_OKAY;
 }
 
+
+
+void ObjPricerTosp::readBranchingConstraints(
+    SCIP* scip,
+    std::vector<int>& parent,
+    std::vector<std::pair<int,int>>& diffPairs
+)
+{
+    SCIP_CONSHDLR* samediff_hdlr =
+        SCIPfindConshdlr(scip,"samediff");
+
+    SCIP_CONS** conss =
+        SCIPconshdlrGetConss(samediff_hdlr);
+
+    int nconss =
+        SCIPconshdlrGetNConss(samediff_hdlr);
+
+    for(int c=0;c<nconss;c++)
+    {
+        if(!SCIPconsIsActive(conss[c]))
+            continue;
+
+        SCIP_ConsData* data =
+            (SCIP_ConsData*) SCIPconsGetData(conss[c]);
+
+        if(data->same)
+            unite(parent,data->job1,data->job2);
+        else
+            diffPairs.push_back({data->job1,data->job2});
+    }
+}
+
+void ObjPricerTosp::buildSameComponents(
+    std::vector<int>& parent,
+    std::vector<std::vector<int>>& components
+)
+{
+    components.clear();
+    _rootToArtJob.assign(_n_jobs, -1);
+
+    std::unordered_map<int,int> rootToComp;
+
+    for(int j = 0; j < _n_jobs; j++)
+    {
+        int root = findSet(parent, j);
+
+        auto it = rootToComp.find(root);
+
+        if(it == rootToComp.end())
+        {
+            int compIndex = components.size();
+            rootToComp[root] = compIndex;
+            components.push_back({});
+        }
+
+        int compIndex = rootToComp[root];
+
+        components[compIndex].push_back(j);
+        _rootToArtJob[j] = compIndex;
+    }
+}
+
+void ObjPricerTosp::buildArtificialJobs(
+    const std::vector<std::vector<int>>& components,
+    const std::vector<SCIP_Real>& duals
+)
+{
+#ifdef PROPAGATION_DEBUG
+std::cout << "\n=====================================\n";
+std::cout << "[PRICING DEBUG] SAME Components\n";
+for(size_t c = 0; c < components.size(); ++c)
+{
+    std::cout << "Component " << c << " : { ";
+
+    for(int j : components[c])
+        std::cout << j << " ";
+
+    std::cout << "}\n";
+}
+
+std::cout << "Total components: "
+          << components.size()
+          << "\n";
+
+std::cout << "=====================================\n";
+#endif
+
+    _artJobs.clear();
+    _artJobsTools.clear();
+    _artDuals.clear();
+
+    for(size_t aj = 0; aj < components.size(); aj++)
+    {
+        const auto& comp = components[aj];
+
+        if(comp.empty())
+        {
+            std::cout << "[ERROR] Empty SAME component\n";
+            continue;
+        }
+
+        _artJobs.push_back(comp);
+
+        ToolSet tools;
+        SCIP_Real dualSum = 0.0;
+
+        for(int j : comp)
+        {
+            dualSum += duals[j];
+
+            for(int t : _jobsTools[j])
+                tools.insert(t);
+        }
+
+        _artJobsTools.push_back(tools);
+        _artDuals.push_back(dualSum);
+    }
+
+#ifdef PROPAGATION_DEBUG
+    std::cout << "\nJob -> Artificial Job mapping\n";
+
+    for(int j = 0; j < _n_jobs; j++)
+    {
+        std::cout << "Job " << j
+                  << " -> AJ "
+                  << _rootToArtJob[j]
+                  << "\n";
+    }
+    std::cout << "=====================================\n";
+#endif
+}
+
+void ObjPricerTosp::buildArtificialDiffGraph(
+    const std::vector<std::pair<int,int>>& diffPairs,
+    const std::vector<int>& parent
+)
+{
+    int nArtJobs = _artJobs.size();
+
+    _artDiffAdj.clear();
+    _artDiffAdj.resize(nArtJobs);
+
+    for(const auto& p : diffPairs)
+    {
+        int aj = _rootToArtJob[p.first];
+        int bj = _rootToArtJob[p.second];
+
+        if(aj == bj)
+            continue;
+
+        _artDiffAdj[aj].push_back(bj);
+        _artDiffAdj[bj].push_back(aj);
+    }
+}
+
 /* ===============================
     Binary Tree Search
     =============================== */
@@ -138,24 +317,31 @@ void ObjPricerTosp::binarySearch(
     const std::vector<int>& jobOrder,
     const std::vector<SCIP_Real>& duals,
     PricingNode& current,
-    std::vector<PricingNode>& solutions
+    std::vector<PricingNode>& solutions,
+    bool farkas
 ) const
 {
-    if (solutions.size() >= MAX_COLS)
+    if (solutions.size() >= _maxCols)
         return;
 
     if (depth == static_cast<int>(jobOrder.size()))
     {
-    
-    #ifdef BINARY_TREE_DEBUG
-            std::cout << "\n[LEAF NODE]\n";
-            std::cout << "  dualSum = "
-                    << std::scientific
-                    << std::setprecision(17)
-                    << current.dualSum << "\n";
-    #endif
 
-        if (SCIPisGT(scip, current.dualSum, 1.0))
+#ifdef BINARY_TREE_DEBUG
+        std::cout << "\n[LEAF NODE]\n";
+        std::cout << "  dualSum = "
+                  << std::scientific
+                  << std::setprecision(17)
+                  << current.dualSum << "\n";
+#endif
+
+        bool improving;
+        if(farkas)
+            improving = SCIPisGT(scip, current.dualSum, 0.0);
+        else
+            improving = SCIPisGT(scip, current.dualSum, 1.0);
+
+        if(improving)
             solutions.push_back(current);
 
         return;
@@ -164,31 +350,52 @@ void ObjPricerTosp::binarySearch(
     int job = jobOrder[depth];
 
     // LEFT branch
-    binarySearch(scip, depth + 1, jobOrder, duals, current, solutions);
+    binarySearch(scip, depth + 1, jobOrder, duals, current, solutions, farkas);
 
-    if (solutions.size() >= MAX_COLS)
+    if (solutions.size() >= _maxCols)
         return;
 
-    // RIGHT branch
-
+    //// ===== MODIFIED =====
+    // tools come from artificial jobs
     std::vector<int> insertedTools;
-    for (int t : _jobsTools[job])
+
+    for (int t : _artJobsTools[job])
         if (current.tools.count(t) == 0)
             insertedTools.push_back(t);
 
     if (current.tools.size() + insertedTools.size() > _capacity)
         return;
 
+    if (current.prohibited[job])
+        return;
+
+    // Add artificial job
     for (int t : insertedTools)
         current.tools.insert(t);
 
     current.jobs.push_back(job);
     current.dualSum += duals[job];
 
-    binarySearch(scip, depth + 1, jobOrder, duals, current, solutions);
+    //// ===== MODIFIED =====
+    // DIFFER propagation on artificial jobs
+    std::vector<int> newlyProhibited;
+
+    for (int k : _artDiffAdj[job])
+    {
+        if (!current.prohibited[k])
+        {
+            current.prohibited[k] = true;
+            newlyProhibited.push_back(k);
+        }
+    }
+
+    binarySearch(scip, depth + 1, jobOrder, duals, current, solutions, farkas);
 
     current.dualSum -= duals[job];
     current.jobs.pop_back();
+
+    for (int k : newlyProhibited)
+        current.prohibited[k] = false;
 
     for (int t : insertedTools)
         current.tools.erase(t);
@@ -202,6 +409,8 @@ SCIP_RETCODE ObjPricerTosp::addColumnToMaster(
     double reducedCost
 )
 {
+    SCIP_VARTYPE vartype = _master->solveLPRelaxation ? SCIP_VARTYPE_CONTINUOUS : SCIP_VARTYPE_BINARY;
+
     // Check duplicate configuration
     for(const auto& cvar : _configVars){
         if(cvar.config == cfg){
@@ -218,19 +427,17 @@ SCIP_RETCODE ObjPricerTosp::addColumnToMaster(
     SCIP_VAR* var = nullptr;
     std::string name = "cfg_" + toolSetToString(cfg);
 
-    SCIP_CALL_ABORT( SCIPcreateVar(
-        scip,
-        &var,
-        name.c_str(),
-        0.0,
-        SCIPinfinity(scip),
-        1.0,
-        SCIP_VARTYPE_CONTINUOUS,
-        FALSE, FALSE,
-        nullptr, nullptr, nullptr, nullptr, nullptr
-    ));
-
-    SCIP_CALL_ABORT( SCIPaddPricedVar(scip, var, 1.0) );
+    SCIP_CALL_ABORT(
+        SCIPcreateVarBasic(
+            scip,
+            &var,
+            name.c_str(),
+            0.0,
+            1.0,
+            1.0,
+            vartype
+        )
+    );
 
     for(int j : jobs)
     {
@@ -241,8 +448,20 @@ SCIP_RETCODE ObjPricerTosp::addColumnToMaster(
         _jobCoveringConfigs[j].push_back(_configVars.size());
     }
 
-    _configVars.push_back({cfg, var});
-    #ifdef SCIP_DEBUG
+    // Allocate vardata
+    SCIP_VARDATA* vardata = new SCIP_VARDATA();
+    vardata->jobsCovered = jobs;
+    // Attach vardata to SCIP variable
+    SCIPvarSetData(var, vardata); 
+    SCIPvarSetDeltransData(var, varDelTransTosp);
+
+    SCIP_CALL_ABORT( SCIPaddPricedVar(scip, var, 1.0) );
+    // TODO : try it to change probindex as in binpacking example 
+    // SCIP_CALL_ABORT( SCIPchgVarUbLazy(scip, var, 1.0) );
+
+    _configVars.push_back({ cfg, jobs, var });
+
+    #ifdef PRICER_ADD_DEBUG
         std::cout << "[PRICING][DEBUG] Added config "
                 << toolSetToString(cfg)
                 << " | reducedCost=" << reducedCost
@@ -259,45 +478,102 @@ SCIP_RETCODE ObjPricerTosp::addColumnToMaster(
 
 
 SCIP_RETCODE ObjPricerTosp::pricing(
-    SCIP* scip
+    SCIP* scip,
+    bool farkas
 )
 {
-    int addedCols = 0;
-
     assert(scip != nullptr);
 
-    // Help write a file for later pricing analysis
+    int addedCols = 0;
+
     static std::vector<std::vector<SCIP_Real>> collectedDuals;
 
-    // 1) Read duals using SCIP_Real
+    /* ==========================================
+       1) Read dual values
+       ========================================== */
+
     std::vector<SCIP_Real> duals(_n_jobs, 0.0);
 
     for (unsigned int j = 0; j < _n_jobs; ++j)
     {
-        duals[j] = SCIPgetDualsolLinear(scip, _jobCoverConss[j]);
-
-    #ifdef BINARY_TREE_DEBUG
-            std::cout << "  job " << j << " -> "
-                    << std::scientific
-                    << std::setprecision(17)
-                    << duals[j] << "\n";
-    #endif
+        if(farkas){
+            duals[j] = SCIPgetDualfarkasLinear(scip, _jobCoverConss[j]);
+        } else {
+            duals[j] = SCIPgetDualsolLinear(scip, _jobCoverConss[j]);
+        }
+            
+        #ifdef BINARY_TREE_DEBUG
+                std::cout << "  job " << j << " -> "
+                        << std::scientific
+                        << std::setprecision(17)
+                        << duals[j] << "\n";
+        #endif
     }
 
-    // Store this dual vector
     collectedDuals.push_back(duals);
 
-    // 2) Build filtered jobOrder eliminating jobs that has T_j = Capacity
-    // and jobs with duals = 0
+    /* ==========================================
+       2) Read branching constraints
+       ========================================== */
+
+    std::vector<int> parent(_n_jobs);
+
+    for(int i=0;i<_n_jobs;i++)
+        parent[i] = i;
+
+    std::vector<std::pair<int,int>> diffPairs;
+
+    readBranchingConstraints(
+        scip,
+        parent,
+        diffPairs
+    );
+
+    /* ==========================================
+       3) Build SAME components
+       ========================================== */
+
+    std::vector<std::vector<int>> components;
+
+    buildSameComponents(
+        parent,
+        components
+    );
+
+    /* ==========================================
+       4) Build artificial jobs
+       ========================================== */
+
+    buildArtificialJobs(
+        components,
+        duals
+    );
+
+    /* ==========================================
+       5) Build artificial DIFFER graph
+       ========================================== */
+
+    buildArtificialDiffGraph(
+        diffPairs,
+        parent
+    );
+
+    debugArtificialJobs(scip);
+
+    int nArtJobs = _artJobs.size();
+
+    /* ==========================================
+       6) Build candidate job order
+       ========================================== */
+
     std::vector<int> jobOrder;
 
-    for (unsigned int j = 0; j < _n_jobs; ++j)
+    for (int j = 0; j < nArtJobs; ++j)
     {
-        // Use SCIP tolerance 
-        if (SCIPisZero(scip, duals[j]))
+        if(!farkas && SCIPisZero(scip, _artDuals[j]))
             continue;
 
-        if (_jobsTools[j].size() == _capacity)
+        if (_artJobsTools[j].size() == _capacity)
             continue;
 
         jobOrder.push_back(j);
@@ -306,42 +582,81 @@ SCIP_RETCODE ObjPricerTosp::pricing(
     std::sort(jobOrder.begin(), jobOrder.end(),
         [&](int a, int b)
         {
-            return SCIPisLT(scip, duals[a], duals[b]);
+            return SCIPisLT(scip, _artDuals[a], _artDuals[b]);
         });
 
-    #ifdef BINARY_TREE_DEBUG
-        std::cout << "\n[PRICING] Filtered job order: { ";
-        for (int j : jobOrder)
-            std::cout << j << " ";
-        std::cout << "}\n";
-    #endif
+#ifdef BINARY_TREE_DEBUG
+    std::cout << "\n[PRICING] Filtered artificial job order: { ";
+    for (int j : jobOrder)
+        std::cout << j << " ";
+    std::cout << "}\n";
+#endif
+
+    /* ==========================================
+       7) Run pricing tree
+       ========================================== */
 
     PricingNode current;
+
+    current.prohibited.assign(nArtJobs,false);
+
     std::vector<PricingNode> solutions;
 
     auto t_start = std::chrono::steady_clock::now();
 
-    binarySearch(scip, 0, jobOrder, duals, current, solutions);
+    binarySearch(
+        scip,
+        0,
+        jobOrder,
+        _artDuals,
+        current,
+        solutions,
+        farkas
+    );
 
     auto t_end = std::chrono::steady_clock::now();
 
     double tree_time =
         std::chrono::duration<double, std::milli>(t_end - t_start).count();
 
+    #ifdef PRICING_LOG
     std::cout << "[PRICING] Binary tree time: "
               << tree_time << " ms\n";
+    #endif
 
-    // 3) Check reduced cost using SCIP tolerance
+    /* ==========================================
+       8) Add columns to master
+       ========================================== */
+
     for (const PricingNode& sol : solutions)
     {
-        if ( !SCIPisGT(scip, sol.dualSum, 1.0) )
-            continue;
+        if(farkas)
+        {
+            if(!SCIPisGT(scip, sol.dualSum, 0.0))
+                continue;
+        }
+        else
+        {
+            if(!SCIPisGT(scip, sol.dualSum, 1.0))
+                continue;
+        }
+
+        std::vector<int> expandedJobs;
+
+        for(int aj : sol.jobs)
+        {
+            expandedJobs.insert(
+                expandedJobs.end(),
+                _artJobs[aj].begin(),
+                _artJobs[aj].end()
+            );
+        }
 
         SCIP_CALL_ABORT(
             addColumnToMaster(
                 scip,
                 sol.tools,
-                sol.jobs,
+                expandedJobs,
                 sol.dualSum
             )
         );
@@ -349,6 +664,7 @@ SCIP_RETCODE ObjPricerTosp::pricing(
         addedCols++;
     }
 
+    #ifdef PRICING_LOG
     if (addedCols > 0)
     {
         std::cout << "[PRICING] SCIP add variables: "
@@ -359,39 +675,127 @@ SCIP_RETCODE ObjPricerTosp::pricing(
     }
     else
     {
-        std::cout << "[PRICING] Proof optimality\n";
+        if(farkas){
+            std::cout << "[FARKAS][PRICING] Proof infeasibility\n";
+        } else {
+            std::cout << "[PRICING] Proof optimality\n";
+        }
+        
+    }
+    #endif
 
-        // ===============================
-        // WRITE DUAL PRICING FILE
-        // ===============================
-        writeDualPricingFile(collectedDuals);
+    if (addedCols == 0){
+        if(farkas){
+            std::cout << "[FARKAS][PRICING] Proof infeasibility\n";
+        }
     }
 
     return SCIP_OKAY;
 }
 
 
-
 SCIP_DECL_PRICERREDCOST(ObjPricerTosp::scip_redcost)
 {
-   SCIPdebugMsg(scip, "call scip_redcost ...\n");
-   /* set result pointer, see above */
-   *result = SCIP_SUCCESS;
-   /* call pricing routine */
-   SCIP_CALL( pricing(scip) );
-   return SCIP_OKAY;
+    SCIPdebugMsg(scip, "call scip_redcost ...\n");
+
+    *result = SCIP_SUCCESS;
+
+    SCIP_CALL( pricing(scip, false) );
+
+    return SCIP_OKAY;
 }
 
+SCIP_DECL_PRICERFARKAS(ObjPricerTosp::scip_farkas)
+{
+    SCIPdebugMsg(scip, "call scip_farkas ...\n");
+    std::cout << "[FARKAS][PRICER] scip_farkas called\n";
+    *result = SCIP_SUCCESS;
+
+    SCIP_CALL( pricing(scip, true) );
+
+    return SCIP_OKAY;
+}
+
+
+
+void ObjPricerTosp::debugArtificialJobs(
+    SCIP* scip
+) const
+{
+#ifdef PROPAGATION_DEBUG
+
+    std::cout << "\n=====================================\n";
+    std::cout << "[PRICING DEBUG] Artificial Jobs\n";
+    std::cout << "Node: "
+              << SCIPnodeGetNumber(SCIPgetCurrentNode(scip))
+              << "\n";
+
+    for(size_t aj = 0; aj < _artJobs.size(); ++aj)
+    {
+        std::cout << "\nArtificial Job " << aj << "\n";
+
+        std::cout << "  Original jobs: { ";
+        for(int j : _artJobs[aj])
+            std::cout << j << " ";
+        std::cout << "}\n";
+
+        std::cout << "  Tools: ";
+        std::cout << toolSetToString(_artJobsTools[aj]) << "\n";
+
+        std::cout << "  Dual: "
+                  << std::scientific
+                  << std::setprecision(17)
+                  << _artDuals[aj]
+                  << "\n";
+
+        std::cout << "  DIFFER neighbors: { ";
+        for(int nb : _artDiffAdj[aj])
+            std::cout << nb << " ";
+        std::cout << "}\n";
+    }
+
+    std::cout << "\nTotal artificial jobs: "
+              << _artJobs.size()
+              << "\n";
+
+    std::cout << "=====================================\n\n";
+#endif
+}
 
 
 PricingResult ObjPricerTosp::runBinaryTreeAnalysis(
     SCIP* scip,
     const std::vector<SCIP_Real>& duals
 )
-{
+{    
     PricingResult result;
 
+    _artJobs.clear();
+    _artJobsTools.clear();
+    _artDuals.clear();
+    _artDiffAdj.clear();
+    _rootToArtJob.clear();
+
+    _artJobs.resize(_n_jobs);
+    _artJobsTools.resize(_n_jobs);
+    _artDuals.resize(_n_jobs);
+    _artDiffAdj.resize(_n_jobs);
+    _rootToArtJob.resize(_n_jobs);
+
+    for(int j = 0; j < _n_jobs; ++j)
+    {
+        _artJobs[j] = {j};
+
+        _artJobsTools[j] =
+            ToolSet(_jobsTools[j].begin(), _jobsTools[j].end());
+
+        _artDuals[j] = duals[j];
+        _rootToArtJob[j] = j;
+    }
+
     std::vector<int> jobOrder;
+
+    
 
     for (unsigned int j = 0; j < _n_jobs; ++j)
     {
@@ -411,11 +815,12 @@ PricingResult ObjPricerTosp::runBinaryTreeAnalysis(
         });
 
     PricingNode current;
+    current.prohibited.assign(_n_jobs, false);
     std::vector<PricingNode> solutions;
 
     auto t_start = std::chrono::steady_clock::now();
 
-    binarySearch(scip, 0, jobOrder, duals, current, solutions);
+    binarySearch(scip, 0, jobOrder, duals, current, solutions, false);
 
     auto t_end = std::chrono::steady_clock::now();
 

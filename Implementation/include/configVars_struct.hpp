@@ -8,5 +8,8 @@ using JobSet = std::set<int>;
 struct configVars_struct
 {
     ToolSet   config;     // semantic meaning (tool configuration)
+    std::vector<int> jobsCovered;  // jobs covered by this column
     SCIP_VAR* var_ptr;    // SCIP variable representing this column
+
 };
+

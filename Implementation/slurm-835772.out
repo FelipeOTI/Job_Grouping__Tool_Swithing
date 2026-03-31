@@ -1,0 +1,136 @@
+Job started at lun. 09 mars 2026 19:11:58 CET
+Running in bob.local.isima.fr
+Instance path: Instances/data/Catanzaro/Tabela1C/A1-5.txt
+Using capacity from instance file
+----------------------------------
+Instance summary
+Jobs     : 10
+Tools    : 10
+Capacity : 4
+----------------------------------
+Reading Instance
+Generating Heuristics Configs
+=== Greedy configuration generation ===
+MI: 7 configurations
+MU: 7 configurations
+MIMU: 7 configurations
+Whitney-Gaul: 7 configurations
+Marginal Gain: 7 configurations
+Rajagopalan: 7 configurations
+Modified Rajagopalan: 8 configurations
+=======================================
+Total unique configurations generated: 9
+Generating Dietrich Configs
+=== Dietrich configuration generation ===
+=======================================
+Total unique configurations generated: 9
+Solving Heuristic Set Cover
+[Greedy Set Cover] Solution value: 7
+[Greedy Set Cover] New best solution found.
+Lower Bound Sweeping Procedure
+[LBMSW] Modified Sweeping Lower Bound = 7
+[LBMSW] New best lower bound found: 7
+Solving Set Cover
+SCIP version 8.0.3 [precision: 8 byte] [memory: block] [mode: optimized] [LP solver: Soplex 6.0.3] [GitHash: 62fab8a2e3]
+Copyright (C) 2002-2022 Konrad-Zuse-Zentrum fuer Informationstechnik Berlin (ZIB)
+[TIME] Variable creation: 0.000355139 s
+[TIME] Constraint creation: 3.4903e-05 s
+LP Solver <Soplex 6.0.3>: barrier convergence tolerance cannot be set -- tolerance of SCIP and LP solver may differ
+LP Solver <Soplex 6.0.3>: fastmip setting not available -- SCIP parameter has no effect
+LP Solver <Soplex 6.0.3>: number of threads settings not available -- SCIP parameter has no effect
+transformed problem has 9 variables (9 bin, 0 int, 0 impl, 0 cont) and 10 constraints
+     10 constraints of type <linear>
+
+original problem has 13 active (14.4444%) nonzeros and 13 (14.4444%) check nonzeros
+
+feasible solution found by trivial heuristic after 0.0 seconds, objective value 9.000000e+00
+presolving:
+clique table cleanup detected 0 bound changes
+
+presolved problem has 13 active (14.4444%) nonzeros and 13 (14.4444%) check nonzeros
+
+presolving (0 rounds: 0 fast, 0 medium, 0 exhaustive):
+ 0 deleted vars, 0 deleted constraints, 0 added constraints, 0 tightened bounds, 0 added holes, 0 changed sides, 0 changed coefficients
+ 0 implications, 0 cliques
+presolved problem has 9 variables (9 bin, 0 int, 0 impl, 0 cont) and 10 constraints
+     10 constraints of type <linear>
+transformed objective value is always integral (scale: 1)
+Presolving Time: 0.00
+transformed 1/1 original solutions to the transformed problem space
+
+ time | node  | left  |LP iter|LP it/n|mem/heur|mdpt |vars |cons |rows |cuts |sepa|confs|strbr|  dualbound   | primalbound  |  gap   | compl. 
+p 0.0s|     1 |     0 |     0 |     - |   locks|   0 |   9 |  10 |  10 |   0 |  0 |   0 |   0 |      --      | 7.000000e+00 |    Inf | unknown
+  0.0s|     1 |     0 |     2 |     - |   620k |   0 |  10 |  10 |  10 |   0 |  0 |   0 |   0 |      --      | 7.000000e+00 |    Inf | unknown
+  0.0s|     1 |     0 |     2 |     - |   620k |   0 |  10 |  10 |  10 |   0 |  0 |   0 |   0 | 7.000000e+00 | 7.000000e+00 |   0.00%| unknown
+  0.0s|     1 |     0 |     2 |     - |   620k |   0 |  10 |  10 |  10 |   0 |  0 |   0 |   0 | 7.000000e+00 | 7.000000e+00 |   0.00%| unknown
+
+SCIP Status        : problem is solved [optimal solution found]
+Solving Time (sec) : 0.02
+Solving Nodes      : 1
+Primal Bound       : +7.00000000000000e+00 (2 solutions)
+Dual Bound         : +7.00000000000000e+00
+Gap                : 0.00 %
+[SCIP Set Cover] Optimal solution value: 7
+============ Solving Assymetric Formulation SCIP ==============
+SCIP version 8.0.3 [precision: 8 byte] [memory: block] [mode: optimized] [LP solver: Soplex 6.0.3] [GitHash: 62fab8a2e3]
+Copyright (C) 2002-2022 Konrad-Zuse-Zentrum fuer Informationstechnik Berlin (ZIB)
+LP Solver <Soplex 6.0.3>: barrier convergence tolerance cannot be set -- tolerance of SCIP and LP solver may differ
+LP Solver <Soplex 6.0.3>: fastmip setting not available -- SCIP parameter has no effect
+LP Solver <Soplex 6.0.3>: number of threads settings not available -- SCIP parameter has no effect
+transformed problem has 155 variables (155 bin, 0 int, 0 impl, 0 cont) and 218 constraints
+    218 constraints of type <linear>
+
+original problem has 561 active (1.66025%) nonzeros and 561 (1.66025%) check nonzeros
+
+presolving:
+   (0.0s) symmetry computation started: requiring (bin +, int -, cont +), (fixed: bin -, int +, cont -)
+   (0.0s) symmetry computation finished: 25 generators found (max: 1500, log10 of symmetry group size: 13.1)
+clique table cleanup detected 0 bound changes
+
+presolved problem has 595 active (1.69106%) nonzeros and 595 (1.69106%) check nonzeros
+
+presolving (0 rounds: 0 fast, 0 medium, 0 exhaustive):
+ 0 deleted vars, 0 deleted constraints, 0 added constraints, 0 tightened bounds, 0 added holes, 0 changed sides, 0 changed coefficients
+ 0 implications, 0 cliques
+presolved problem has 155 variables (155 bin, 0 int, 0 impl, 0 cont) and 227 constraints
+    218 constraints of type <linear>
+      9 constraints of type <orbitope>
+transformed objective value is always integral (scale: 1)
+Presolving Time: 0.00
+
+ time | node  | left  |LP iter|LP it/n|mem/heur|mdpt |vars |cons |rows |cuts |sepa|confs|strbr|  dualbound   | primalbound  |  gap   | compl. 
+* 0.0s|     1 |     0 |   160 |     - |    LP  |   0 | 155 | 229 | 218 |   0 |  0 |   2 |   0 | 7.000000e+00 | 7.000000e+00 |   0.00%| unknown
+  0.0s|     1 |     0 |   160 |     - |  3948k |   0 | 155 | 229 | 218 |   0 |  0 |   2 |   0 | 7.000000e+00 | 7.000000e+00 |   0.00%| unknown
+
+SCIP Status        : problem is solved [optimal solution found]
+Solving Time (sec) : 0.01
+Solving Nodes      : 1
+Primal Bound       : +7.00000000000000e+00 (1 solutions)
+Dual Bound         : +7.00000000000000e+00
+Gap                : 0.00 %
+[ARF Jans][SCIP] Optimal value: 7
+Time: 0.00891373 s
+============ Solving Assymetric Formulation CPLEX ==============
+Version identifier: 12.10.0.0 | 2019-11-26 | 843d4de
+CPXPARAM_TimeLimit                               100
+Tried aggregator 3 times.
+MIP Presolve eliminated 201 rows and 132 columns.
+MIP Presolve added 4 rows and 0 columns.
+MIP Presolve modified 8 coefficients.
+Aggregator did 19 substitutions.
+Reduced MIP has 2 rows, 3 columns, and 4 nonzeros.
+Reduced MIP has 3 binaries, 0 generals, 0 SOSs, and 0 indicators.
+Presolve time = 0.01 sec. (0.35 ticks)
+Found incumbent of value 7.000000 after 0.02 sec. (0.37 ticks)
+
+Root node processing (before b&c):
+  Real time             =    0.02 sec. (0.38 ticks)
+Parallel b&c, 24 threads:
+  Real time             =    0.00 sec. (0.00 ticks)
+  Sync time (average)   =    0.00 sec.
+  Wait time (average)   =    0.00 sec.
+                          ------------
+Total (root+branch&cut) =    0.02 sec. (0.38 ticks)
+[ARF Jans][CPLEX] Optimal value: 7
+Time: 0.0283617 s
+Job finished at lun. 09 mars 2026 19:11:58 CET

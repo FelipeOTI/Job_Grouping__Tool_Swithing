@@ -1,0 +1,21 @@
+Job started at lun. 09 mars 2026 18:24:41 CET
+Running in bob.local.isima.fr
+./build_release/tool_switching: error while loading shared libraries: libscip.so.10.0: cannot open shared object file: No such file or directory
+build
+build_all.sh
+build_debug
+build_release
+CMakeLists.txt
+cplex_log.txt
+exec
+include
+Instances
+makefile
+Makefile
+output
+pricing_BranchAndBound.log
+slurm-835765.out
+slurm-835766.out
+src
+submit.sh
+Job finished at lun. 09 mars 2026 18:24:41 CET

@@ -1,0 +1,274 @@
+Job started at mar. 17 mars 2026 15:32:19 CET
+Running in bob.local.isima.fr
+Using default time limit: 3600 seconds
+
+====================================
+Running instance: Instances/data/Catanzaro/Tabela1C/D4/D4-2.txt
+====================================
+----------------------------------
+Instance summary
+Jobs     : 40
+Tools    : 60
+Capacity : 30
+----------------------------------
+=== Greedy configuration generation ===
+MI: 12 configurations
+MU: 13 configurations
+MIMU: 11 configurations
+Whitney-Gaul: 12 configurations
+Marginal Gain: 12 configurations
+Rajagopalan: 14 configurations
+Modified Rajagopalan: 13 configurations
+=======================================
+Total unique configurations generated: 80
+=== Dietrich configuration generation ===
+=======================================
+Total unique configurations generated: 111
+[Greedy Set Cover] Solution value: 12
+[Greedy Set Cover] New best solution found.
+[LBMSW] Modified Sweeping Lower Bound = 3
+[LBMSW] New best lower bound found: 3
+=== Greedy configuration generation ===
+MI: 12 configurations
+MU: 13 configurations
+MIMU: 11 configurations
+Whitney-Gaul: 12 configurations
+Marginal Gain: 12 configurations
+Rajagopalan: 14 configurations
+Modified Rajagopalan: 13 configurations
+=======================================
+Total unique configurations generated: 80
+=== Dietrich configuration generation ===
+=======================================
+Total unique configurations generated: 111
+[Greedy Set Cover] Solution value: 12
+[Greedy Set Cover] New best solution found.
+SCIP version 8.0.3 [precision: 8 byte] [memory: block] [mode: optimized] [LP solver: Soplex 6.0.3] [GitHash: 62fab8a2e3]
+Copyright (C) 2002-2022 Konrad-Zuse-Zentrum fuer Informationstechnik Berlin (ZIB)
+[TIME] Variable creation: 0.00540111 s
+[TIME] Constraint creation: 6.8061e-05 s
+LP Solver <Soplex 6.0.3>: barrier convergence tolerance cannot be set -- tolerance of SCIP and LP solver may differ
+LP Solver <Soplex 6.0.3>: fastmip setting not available -- SCIP parameter has no effect
+LP Solver <Soplex 6.0.3>: number of threads settings not available -- SCIP parameter has no effect
+transformed problem has 111 variables (0 bin, 0 int, 0 impl, 111 cont) and 40 constraints
+     40 constraints of type <linear>
+
+original problem has 432 active (9.72973%) nonzeros and 432 (9.72973%) check nonzeros
+
+feasible solution found by trivial heuristic after 0.0 seconds, objective value 1.110000e+02
+presolving:
+clique table cleanup detected 0 bound changes
+
+presolved problem has 432 active (9.72973%) nonzeros and 432 (9.72973%) check nonzeros
+
+presolving (0 rounds: 0 fast, 0 medium, 0 exhaustive):
+ 0 deleted vars, 0 deleted constraints, 0 added constraints, 0 tightened bounds, 0 added holes, 0 changed sides, 0 changed coefficients
+ 0 implications, 0 cliques
+presolved problem has 111 variables (0 bin, 0 int, 0 impl, 111 cont) and 40 constraints
+     40 constraints of type <linear>
+Presolving Time: 0.00
+transformed 1/1 original solutions to the transformed problem space
+
+ time | node  | left  |LP iter|LP it/n|mem/heur|mdpt |vars |cons |rows |cuts |sepa|confs|strbr|  dualbound   | primalbound  |  gap   | compl. 
+* 0.0s|     1 |     0 |   118 |     - |    LP  |   0 | 111 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 1.063281e+01 |    Inf | unknown
+  0.0s|     1 |     0 |   154 |     - |  1501k |   0 | 211 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 1.063281e+01 |    Inf | unknown
+r 0.0s|     1 |     0 |   154 |     - |simplero|   0 | 211 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 1.052632e+01 |    Inf | unknown
+  0.0s|     1 |     0 |   200 |     - |  1570k |   0 | 311 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 1.052632e+01 |    Inf | unknown
+r 0.0s|     1 |     0 |   200 |     - |simplero|   0 | 311 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 1.037063e+01 |    Inf | unknown
+  0.0s|     1 |     0 |   227 |     - |  2081k |   0 | 411 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 1.037063e+01 |    Inf | unknown
+r 0.0s|     1 |     0 |   227 |     - |simplero|   0 | 411 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 1.025949e+01 |    Inf | unknown
+  0.1s|     1 |     0 |   261 |     - |  2228k |   0 | 511 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 1.025949e+01 |    Inf | unknown
+r 0.1s|     1 |     0 |   261 |     - |simplero|   0 | 511 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 1.012195e+01 |    Inf | unknown
+  0.3s|     1 |     0 |   305 |     - |  2608k |   0 | 596 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 1.012195e+01 |    Inf | unknown
+r 0.3s|     1 |     0 |   305 |     - |simplero|   0 | 596 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 9.964811e+00 |    Inf | unknown
+  0.5s|     1 |     0 |   336 |     - |  2677k |   0 | 645 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 9.964811e+00 |    Inf | unknown
+r 0.5s|     1 |     0 |   336 |     - |simplero|   0 | 645 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 9.929705e+00 |    Inf | unknown
+  0.8s|     1 |     0 |   336 |     - |  2711k |   0 | 645 |  40 |  40 |   0 |  0 |   0 |   0 | 9.929705e+00 | 9.929705e+00 |   0.00%| unknown
+  0.8s|     1 |     0 |   336 |     - |  2711k |   0 | 645 |  40 |  40 |   0 |  0 |   0 |   0 | 9.929705e+00 | 9.929705e+00 |   0.00%| unknown
+
+SCIP Status        : problem is solved [optimal solution found]
+Solving Time (sec) : 0.78
+Solving Nodes      : 1
+Primal Bound       : +9.92970521541950e+00 (8 solutions)
+Dual Bound         : +9.92970521541950e+00
+Gap                : 0.00 %
+[SCIP Set Cover] Optimal solution value: 4
+SCIP version 8.0.3 [precision: 8 byte] [memory: block] [mode: optimized] [LP solver: Soplex 6.0.3] [GitHash: 62fab8a2e3]
+Copyright (C) 2002-2022 Konrad-Zuse-Zentrum fuer Informationstechnik Berlin (ZIB)
+LP Solver <Soplex 6.0.3>: barrier convergence tolerance cannot be set -- tolerance of SCIP and LP solver may differ
+LP Solver <Soplex 6.0.3>: fastmip setting not available -- SCIP parameter has no effect
+LP Solver <Soplex 6.0.3>: number of threads settings not available -- SCIP parameter has no effect
+transformed problem has 3220 variables (0 bin, 0 int, 0 impl, 3220 cont) and 9030 constraints
+   9030 constraints of type <linear>
+
+original problem has 21160 active (0.0727733%) nonzeros and 21160 (0.0727733%) check nonzeros
+
+presolving:
+   (0.0s) symmetry computation started: requiring (bin +, int +, cont +), (fixed: bin -, int -, cont -)
+   (0.2s) symmetry computation finished: 570 generators found (max: 1500, log10 of symmetry group size: 504.6)
+   (0.2s) no symmetry on binary variables present.
+clique table cleanup detected 0 bound changes
+
+presolved problem has 34496 active (0.0682446%) nonzeros and 34496 (0.0682446%) check nonzeros
+
+presolving (0 rounds: 0 fast, 0 medium, 0 exhaustive):
+ 0 deleted vars, 0 deleted constraints, 0 added constraints, 0 tightened bounds, 0 added holes, 0 changed sides, 0 changed coefficients
+ 0 implications, 0 cliques
+presolved problem has 3220 variables (0 bin, 0 int, 0 impl, 3220 cont) and 15698 constraints
+  15698 constraints of type <linear>
+Presolving Time: 0.21
+
+ time | node  | left  |LP iter|LP it/n|mem/heur|mdpt |vars |cons |rows |cuts |sepa|confs|strbr|  dualbound   | primalbound  |  gap   | compl. 
+* 1.5s|     1 |     0 |  7794 |     - |    LP  |   0 |3220 |9364 |9030 |   0 |  0 |   0 |   0 | 3.521408e+00 | 3.521408e+00 |   0.00%| unknown
+  1.5s|     1 |     0 |  7794 |     - |    66M |   0 |3220 |9364 |9030 |   0 |  0 |   0 |   0 | 3.521408e+00 | 3.521408e+00 |   0.00%| unknown
+
+SCIP Status        : problem is solved [optimal solution found]
+Solving Time (sec) : 1.49
+Solving Nodes      : 1
+Primal Bound       : +3.52140827427497e+00 (1 solutions)
+Dual Bound         : +3.52140827427497e+00
+Gap                : 0.00 %
+[ARF Jans][SCIP] Optimal value: 3.52141
+Time: 1.4913 s
+Version identifier: 12.10.0.0 | 2019-11-26 | 843d4de
+CPXPARAM_TimeLimit                               3600
+Parallel mode: deterministic, using up to 24 threads for concurrent optimization:
+ * Starting dual Simplex on 1 thread...
+ * Starting Barrier on 22 threads...
+ * Starting primal Simplex on 1 thread...
+Tried aggregator 1 time.
+LP Presolve eliminated 212 rows and 435 columns.
+Aggregator did 362 substitutions.
+Reduced LP has 8456 rows, 2423 columns, and 19393 nonzeros.
+Presolve time = 0.03 sec. (7.61 ticks)
+
+Iteration log . . .
+Iteration:     1   Dual objective     =             1.000000
+Iteration:     5   Dual objective     =             1.000000
+Initializing dual steep norms . . .
+Iteration:     6   Dual objective     =             1.000000
+Perturbation started.
+Iteration:   101   Dual objective     =             1.000000
+Iteration:   381   Dual objective     =             1.000036
+Iteration:   628   Dual objective     =             1.696996
+Iteration:   835   Dual objective     =             1.743613
+Iteration:  1103   Dual objective     =             1.841140
+Iteration:  1307   Dual objective     =             1.942072
+Iteration:  1481   Dual objective     =             2.136146
+Iteration:  1684   Dual objective     =             2.186404
+Iteration:  1841   Dual objective     =             2.363365
+Iteration:  2028   Dual objective     =             2.431085
+Iteration:  2197   Dual objective     =             2.530681
+Iteration:  2403   Dual objective     =             2.566590
+Iteration:  2639   Dual objective     =             2.711096
+Iteration:  2827   Dual objective     =             2.777091
+Iteration:  3007   Dual objective     =             2.825261
+Iteration:  3196   Dual objective     =             2.842767
+Iteration:  3376   Dual objective     =             2.885234
+Iteration:  3546   Dual objective     =             2.901963
+Iteration:  3720   Dual objective     =             2.928816
+Iteration:  3919   Dual objective     =             2.959949
+Iteration:  4123   Dual objective     =             2.998700
+Iteration:  4343   Dual objective     =             3.029172
+Iteration:  4533   Dual objective     =             3.056780
+Iteration:  4715   Dual objective     =             3.064809
+Iteration:  4936   Dual objective     =             3.097791
+Iteration:  5141   Dual objective     =             3.124660
+Iteration:  5315   Dual objective     =             3.146092
+Iteration:  5475   Dual objective     =             3.157623
+Iteration:  5640   Dual objective     =             3.182385
+Iteration:  5816   Dual objective     =             3.208740
+Iteration:  5988   Dual objective     =             3.216663
+Iteration:  6240   Dual objective     =             3.229806
+Iteration:  6409   Dual objective     =             3.253094
+Iteration:  6576   Dual objective     =             3.271961
+Iteration:  6784   Dual objective     =             3.285367
+Iteration:  6940   Dual objective     =             3.295219
+Iteration:  7125   Dual objective     =             3.299488
+Iteration:  7311   Dual objective     =             3.303113
+Iteration:  7486   Dual objective     =             3.311422
+Iteration:  7667   Dual objective     =             3.316236
+Removing perturbation.
+
+Barrier solved model.
+
+[ARF Jans][CPLEX] Optimal value: 3.52141
+Time: 7.12191 s
+SCIP version 8.0.3 [precision: 8 byte] [memory: block] [mode: optimized] [LP solver: Soplex 6.0.3] [GitHash: 62fab8a2e3]
+Copyright (C) 2002-2022 Konrad-Zuse-Zentrum fuer Informationstechnik Berlin (ZIB)
+[TIME] Variable creation: 0.000864577 s
+[TIME] Constraint creation: 7.2104e-05 s
+LP Solver <Soplex 6.0.3>: barrier convergence tolerance cannot be set -- tolerance of SCIP and LP solver may differ
+LP Solver <Soplex 6.0.3>: fastmip setting not available -- SCIP parameter has no effect
+LP Solver <Soplex 6.0.3>: number of threads settings not available -- SCIP parameter has no effect
+transformed problem has 111 variables (111 bin, 0 int, 0 impl, 0 cont) and 40 constraints
+     40 constraints of type <linear>
+
+original problem has 432 active (9.72973%) nonzeros and 432 (9.72973%) check nonzeros
+
+feasible solution found by trivial heuristic after 0.0 seconds, objective value 1.110000e+02
+presolving:
+clique table cleanup detected 0 bound changes
+
+presolved problem has 432 active (9.72973%) nonzeros and 432 (9.72973%) check nonzeros
+
+presolving (0 rounds: 0 fast, 0 medium, 0 exhaustive):
+ 0 deleted vars, 0 deleted constraints, 0 added constraints, 0 tightened bounds, 0 added holes, 0 changed sides, 0 changed coefficients
+ 0 implications, 0 cliques
+presolved problem has 111 variables (111 bin, 0 int, 0 impl, 0 cont) and 40 constraints
+     40 constraints of type <linear>
+transformed objective value is always integral (scale: 1)
+Presolving Time: 0.00
+transformed 1/1 original solutions to the transformed problem space
+
+ time | node  | left  |LP iter|LP it/n|mem/heur|mdpt |vars |cons |rows |cuts |sepa|confs|strbr|  dualbound   | primalbound  |  gap   | compl. 
+p 0.0s|     1 |     0 |     0 |     - |   locks|   0 | 111 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 1.200000e+01 |    Inf | unknown
+  0.0s|     1 |     0 |   154 |     - |  1512k |   0 | 211 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 1.200000e+01 |    Inf | unknown
+  0.0s|     1 |     0 |   200 |     - |  1586k |   0 | 311 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 1.200000e+01 |    Inf | unknown
+  0.0s|     1 |     0 |   227 |     - |  2116k |   0 | 411 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 1.200000e+01 |    Inf | unknown
+  0.1s|     1 |     0 |   261 |     - |  2252k |   0 | 511 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 1.200000e+01 |    Inf | unknown
+  0.3s|     1 |     0 |   305 |     - |  2634k |   0 | 596 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 1.200000e+01 |    Inf | unknown
+  0.5s|     1 |     0 |   336 |     - |  2706k |   0 | 645 |  40 |  40 |   0 |  0 |   0 |   0 |      --      | 1.200000e+01 |    Inf | unknown
+  0.8s|     1 |     0 |   336 |     - |  2706k |   0 | 645 |  40 |  40 |   0 |  0 |   0 |   0 | 9.929705e+00 | 1.200000e+01 |  20.85%| unknown
+o 0.8s|     1 |     0 |   515 |     - |feaspump|   0 | 645 |  40 |  40 |   0 |  0 |   0 |   0 | 9.929705e+00 | 1.100000e+01 |  10.78%| unknown
+  0.8s|     1 |     2 |   515 |     - |  3064k |   0 | 645 |  40 |  40 |   0 |  2 |   0 |   0 | 9.929705e+00 | 1.100000e+01 |  10.78%| unknown
+
+SCIP Status        : problem is solved [optimal solution found]
+Solving Time (sec) : 19.80
+Solving Nodes      : 79
+Primal Bound       : +1.10000000000000e+01 (134 solutions)
+Dual Bound         : +1.10000000000000e+01
+Gap                : 0.00 %
+[SCIP Set Cover] Optimal solution value: 11
+SCIP version 8.0.3 [precision: 8 byte] [memory: block] [mode: optimized] [LP solver: Soplex 6.0.3] [GitHash: 62fab8a2e3]
+Copyright (C) 2002-2022 Konrad-Zuse-Zentrum fuer Informationstechnik Berlin (ZIB)
+LP Solver <Soplex 6.0.3>: barrier convergence tolerance cannot be set -- tolerance of SCIP and LP solver may differ
+LP Solver <Soplex 6.0.3>: fastmip setting not available -- SCIP parameter has no effect
+LP Solver <Soplex 6.0.3>: number of threads settings not available -- SCIP parameter has no effect
+transformed problem has 3220 variables (3220 bin, 0 int, 0 impl, 0 cont) and 9030 constraints
+   9030 constraints of type <linear>
+
+original problem has 21160 active (0.0727733%) nonzeros and 21160 (0.0727733%) check nonzeros
+
+presolving:
+   (0.0s) symmetry computation started: requiring (bin +, int -, cont +), (fixed: bin -, int +, cont -)
+   (0.2s) symmetry computation finished: 570 generators found (max: 1500, log10 of symmetry group size: 504.6)
+clique table cleanup detected 0 bound changes
+
+presolved problem has 21851 active (0.0741561%) nonzeros and 21851 (0.0741561%) check nonzeros
+
+presolving (0 rounds: 0 fast, 0 medium, 0 exhaustive):
+ 0 deleted vars, 0 deleted constraints, 0 added constraints, 0 tightened bounds, 0 added holes, 0 changed sides, 0 changed coefficients
+ 0 implications, 0 cliques
+presolved problem has 3220 variables (3220 bin, 0 int, 0 impl, 0 cont) and 9151 constraints
+   9030 constraints of type <linear>
+    121 constraints of type <orbitope>
+transformed objective value is always integral (scale: 1)
+Presolving Time: 0.20
+
+ time | node  | left  |LP iter|LP it/n|mem/heur|mdpt |vars |cons |rows |cuts |sepa|confs|strbr|  dualbound   | primalbound  |  gap   | compl. 
+  1.6s|     1 |     0 |  8182 |     - |    78M |   0 |3220 |9153 |9030 |   0 |  0 |   2 |   0 | 3.521408e+00 |      --      |    Inf | unknown
+* 5.9s|     1 |     0 | 22094 |     - |    LP  |   0 |3220 |9153 |9030 |   0 |  0 |   2 |   0 | 3.521408e+00 | 1.300000e+01 | 269.17%| unknown
+  6.6s|     1 |     0 | 25314 |     - |    80M |   0 |3220 |9353 |9030 |   0 |  1 |   2 |   0 | 4.437821e+00 | 1.300000e+01 | 192.94%| unknown
+ 24.1s|     1 |     2 | 25418 |     - |    81M |   0 |3220 |9355 |9030 |   0 |  3 |   4 |  31 | 4.481197e+00 | 1.300000e+01 | 190.10%| unknown
+slurmstepd-bob: error: *** JOB 842825 ON bob CANCELLED AT 2026-03-17T15:33:49 ***

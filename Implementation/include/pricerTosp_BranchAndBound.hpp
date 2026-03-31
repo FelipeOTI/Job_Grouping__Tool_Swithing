@@ -30,7 +30,7 @@ public:
 
     virtual std::string getPricingType() const override;
 
-    virtual SCIP_RETCODE pricing(SCIP* scip) override;
+    virtual SCIP_RETCODE pricing(SCIP* scip, bool farkas) override;
 
     PricingResult runBranchAndBoundAnalysis(
     const std::vector<SCIP_Real>& duals
