@@ -1,0 +1,18 @@
+# Ignore build folders
+build/
+build_debug/
+build_release/
+
+# Ignore binaries and compiled files
+*.o
+*.so
+*.a
+
+# Ignore SCIP and CPLEX builds
+SCIP_DEBUG/
+SCIP_RELEASE/
+
+*.out
+
+# Ignore system files
+.DS_Store
